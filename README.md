@@ -16,9 +16,10 @@ A single-sentence excuse for arriving late to a meeting, written by `main.ts` to
 
 ```sh
 node main.ts   # writes /output/entry.txt (Node 22+)
+MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts   # write entry.txt elsewhere
 ```
 
-The program writes a fixed constant, so every run produces byte-identical output. It validates the entry before writing (1–199 characters, a single sentence ending in one period) and fails loudly if the text ever drifts out of the gate.
+The program writes a fixed constant, so every run produces byte-identical output. It validates the entry before writing (1–199 characters, no leading/trailing whitespace, a single line, a single sentence ending in one period and no other sentence-ending punctuation) and fails loudly if the text ever drifts out of the gate; after writing it reads the file back and confirms it holds exactly the entry. The output directory comes from `MAKEFUN_OUTPUT_DIR` when the harness sets it (the same convention the make.fun CLI itself uses), defaulting to `/output`.
 
 ## License
 
